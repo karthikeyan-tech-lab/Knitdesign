@@ -24,6 +24,18 @@ After the first successful online load, the app works offline. Designs autosave 
 
 UI updates use animation frames; pointer motion no longer rebuilds statistics; autosave waits 250 ms and flushes when the page hides. Canvas exports wait for the latest rendering job. Browsers without worker Canvas support keep the calculated renderer but may pause during expensive rendering. Fabric textures draw one repeat then tile it; pointer updates reuse textures, and garment renders run only when their inputs change. Loop detail shows up to 48 feeder passes. The previous feeder playback and statistics panels were replaced by the garment preview.
 
+## User experience modes
+
+The workspace offers two levels of detail without changing the knitting engine or saved-design format:
+
+- **Simple:** a focused editor for getting started, with sample repeats and a short Knit / Tuck / Miss learning guide.
+- **Professional:** reveals cam-track and technical reference panels for experienced users.
+- **Design / Preview / Learn:** workspace navigation for moving between editing, fabric output and basic stitch explanations.
+
+The welcome panel includes Plain jersey, Tuck, Single-tuck piqué and Miss starting examples. The selected workspace mode and welcome-panel preference are stored separately from the design data on the current browser.
+
+The experience layer is loaded from `dist/experience.js` and `dist/experience.css`. Both are included in the service-worker shell so the navigation and learning panel are available offline after the updated shell has installed. The service-worker cache version must be bumped when shipping future shell changes.
+
 ## Validate
 
 With the local server running and Node.js, Playwright and Chromium available:
