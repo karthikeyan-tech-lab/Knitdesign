@@ -29,12 +29,13 @@
   statusNote.textContent='Tip: choose a sample above or start painting your own repeat.';
   if(appBar)appBar.appendChild(statusNote);
 
-  const advancedCards=[...document.querySelectorAll('aside .card')].slice(1,3);
+  const advancedCards=[...document.querySelectorAll('aside .card')].slice(1,4);
   const machineLabel=document.querySelector('label[for="machineTracks"]');
   const machineControls=[$('trackMap'),machineLabel,$('machineTracks'),$('compatibility')].filter(Boolean);
   const modeKey='knit-studio-experience-mode';
-  let mode=localStorage.getItem(modeKey)==='pro'?'pro':'simple';
-  let welcomeHidden=localStorage.getItem('knit-studio-welcome-hidden')==='1';
+  let storedMode='simple',welcomeHidden=false;
+  try{storedMode=localStorage.getItem(modeKey)==='pro'?'pro':'simple';welcomeHidden=localStorage.getItem('knit-studio-welcome-hidden')==='1'}catch{}
+  let mode=storedMode;
 
   function setMode(next){
     mode=next==='pro'?'pro':'simple';
