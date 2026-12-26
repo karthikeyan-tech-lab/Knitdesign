@@ -92,3 +92,8 @@ node tests/editor.cjs
 ```
 
 `structures.cjs` covers legacy JSON, both faces, colour/relief/stitch updates, cam preservation, PNG exports, autosave, worker/fallback rendering and maximum-size mobile-layout timing. It prints its temporary screenshot directory. Set `KNIT_ARTIFACTS` to choose another output directory and `KNIT_BASE_URL` to verify the same workflow against a deployed origin. Mobile checks use emulation on the development machine; physical-device performance and native installation remain unverified.
+
+
+## Live pattern checker
+
+The editor includes an advisory checker that updates when the stitch repeat changes. It flags needles that never knit within the repeat, consecutive held-loop (tuck/miss) sequences that deserve review, and distinct needle action tracks above the selected track limit. It does not alter stitches, cam grouping, autosave or the JSON format. These are screening prompts, not machine validation: sinkers, cam mechanics, take-down, yarn tension and safe machine-specific limits still require technical review and sampling. The checker is included in the V2.1 offline shell (cache v17).
